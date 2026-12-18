@@ -48,6 +48,9 @@ object ValidationUtils {
         return when {
             trimmed.isEmpty() -> "$fieldLabel wajib diisi."
             trimmed.length < 2 -> "$fieldLabel minimal 2 karakter."
+            !trimmed.any { it.isLetter() } ->
+                "$fieldLabel tidak boleh hanya berupa angka atau simbol."
+            trimmed.length > 60 -> "$fieldLabel maksimal 60 karakter."
             else -> null
         }
     }
